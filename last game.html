@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BARANGAY.EXE: Ang Laban sa Digital Multiverse</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: #0e1626;
+      --panel-2: #142038;
+      --text: #e6eefc;
+      --muted: #93a4c3;
+      --accent: #00e5ff;
+      --accent-2: #7c4dff;
+      --ok: #00e676;
+      --warn: #ff9100;
+      --bad: #ff1744;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at top, #111d36 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: grid;
+      gap: 16px;
+    }
+
+    header {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .title-wrap h1 {
+      font-size: 1.35rem;
+      letter-spacing: 0.5px;
+      color: var(--accent);
+    }
+
+    .title-wrap p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      background: rgba(0, 229, 255, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .card h2 {
+      font-size: 1.05rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .timer-display {
+      font-size: 2.5rem;
+      font-weight: 800;
+      text-align: center;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+      color: var(--ok);
+    }
+
+    .timer-display.warning {
+      color: var(--warn);
+    }
+
+    .timer-display.danger {
+      color: var(--bad);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    button:hover {
+      background: #1c2c4c;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #041018;
+      border-color: var(--accent);
+    }
+
+    button.primary:hover {
+      background: #33ecff;
+    }
+
+    button.danger {
+      border-color: rgba(255, 23, 68, 0.45);
+      color: #ff8a9e;
+    }
+
+    .lookup-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .result-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      min-height: 130px;
+    }
+
+    .result-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cat-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(124, 77, 255, 0.2);
+      color: #c7b2ff;
+      border: 1px solid rgba(124, 77, 255, 0.4);
+    }
+
+    .scenario-text {
+      font-style: italic;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .answer-text {
+      font-size: 0.9rem;
+      color: #d6e4ff;
+    }
+
+    .quick-ids {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .quick-ids button {
+      padding: 5px 9px;
+      font-size: 0.76rem;
+    }
+
+    .player-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .player-item {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .player-name {
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .stats {
+      display: flex;
+      gap: 12px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .stats strong {
+      color: var(--text);
+    }
+
+    .player-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .player-actions button {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-wrap">
+        <h1>BARANGAY.EXE: Ang Laban sa Digital Multiverse</h1>
+        <p>Game Master Console • Threat Timer, Forensic Lookup &amp; Scoreboard</p>
+      </div>
+      <div class="badge">36 Cards Loaded • Offline Ready</div>
+    </header>
+
+    <div class="grid-2">
+      <!-- Threat Response Timer -->
+      <section class="card">
+        <h2>
+          <span>Threat Response Timer</span>
+          <span class="muted" id="timerStatus">Ready</span>
+        </h2>
+        <div class="timer-display" id="timerDisplay">00:30</div>
+        <div class="btn-row">
+          <button class="primary" id="startBtn">Start</button>
+          <button id="pauseBtn">Pause</button>
+          <button id="resetBtn">Reset</button>
+          <button data-sec="20">20s</button>
+          <button data-sec="30">30s</button>
+          <button data-sec="45">45s</button>
+        </div>
+      </section>
+
+      <!-- Forensic Report Lookup -->
+      <section class="card">
+        <h2>
+          <span>Forensic Report Lookup</span>
+          <span class="muted">Enter Card ID</span>
+        </h2>
+        <div class="lookup-row">
+          <input
+            type="text"
+            id="cardInput"
+            placeholder="e.g., ATK-01, DEF-03, ETH-02, LAW-01, REC-01, PEN-01"
+            autocomplete="off"
+          />
+          <button class="primary" id="lookupBtn">Lookup</button>
+        </div>
+        <div class="quick-ids" id="quickIds"></div>
+        <div class="result-box" id="resultBox">
+          <div class="result-meta">
+            <strong id="resId">NO CARD SELECTED</strong>
+            <span class="cat-tag" id="resCat">STANDBY</span>
+          </div>
+          <p class="scenario-text" id="resScenario">
+            Type a Card ID above and press Enter or click Lookup to view the scenario and answer key.
+          </p>
+          <p class="answer-text" id="resAnswer"></p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Network Defense Dashboard -->
+    <section class="card">
+      <h2>
+        <span>Network Defense Dashboard</span>
+        <div class="btn-row">
+          <button class="primary" id="addPlayerBtn">+ Add Player</button>
+          <button class="danger" id="resetScoresBtn">Reset Scores</button>
+        </div>
+      </h2>
+      <p class="muted">
+        Track Defense Points (<strong>DP</strong>) and Malware Infection tokens (<strong>MI</strong>) per player or team.
+      </p>
+      <div class="player-list" id="playerList"></div>
+    </section>
+  </div>
+
+  <script>
+    const ANSWER_KEY = {
+      // A. Cyber Attack Cards (8)
+      "ATK-01": {
+        category: "Cyber Attack",
+        scenario: "You receive an SMS from 'BDO-Alert' saying your account is locked and telling you to click a bit.ly link to verify.",
+        answer: "Threat: Phishing / Smishing (fake bank text message). Action: Do not click the link and delete the text. If unsure, contact the bank using its official number."
+      },
+      "ATK-02": {
+        category: "Cyber Attack",
+        scenario: "A groupmate sends a file on Messenger named Thesis_Final_Revision.exe, even though you were not expecting an .exe program file.",
+        answer: "Threat: Trojan / Malware (program file disguised as something safe). Action: Do not download or run it; confirm with your groupmate another way and scan the file."
+      },
+      "ATK-03": {
+        category: "Cyber Attack",
+        scenario: "You connect to an open Wi-Fi network named FREE_PLAZA_WIFI, and your browser warns 'Connection is Not Private'.",
+        answer: "Threat: Unsafe / Rogue Wi-Fi or MitM (traffic on an open network can be intercepted). Action: Disconnect right away and avoid logging into banking, e-wallet, or sensitive accounts."
+      },
+      "ATK-04": {
+        category: "Cyber Attack",
+        scenario: "You plug your USB drive into a ComShop PC and see a .lnk shortcut icon that looks like your folder, but you didn't create it.",
+        answer: "Threat: USB Shortcut Malware (shortcut file that can trigger a hidden script). Action: Do not click the shortcut; safely eject the drive and scan it with antivirus software."
+      },
+      "ATK-05": {
+        category: "Cyber Attack",
+        scenario: "Your GCash app logs you out, and when you try to sign in, it asks for your MPIN and the One-Time Password (OTP) sent by SMS.",
+        answer: "Threat: Credential / OTP Theft (tricking users into giving up login codes). Action: Never share your OTP or type it into a suspicious prompt; check that your session is legitimate and secure your account."
+      },
+      "ATK-06": {
+        category: "Cyber Attack",
+        scenario: "You get an email from 'The Principal' demanding that you reply with your student portal password to verify your enrollment.",
+        answer: "Threat: Phishing / Impersonation (pretending to be an authority to steal credentials). Action: Never share your password; report the email to school/IT staff and delete it."
+      },
+      "ATK-07": {
+        category: "Cyber Attack",
+        scenario: "You try to open a file for tomorrow's exam, but the icons changed to .encrypted and a text note demands payment to unlock your files.",
+        answer: "Threat: Ransomware (malware that locks files and demands payment). Action: Disconnect from the network/internet immediately, do not pay the ransom, and restore from a clean backup if available."
+      },
+      "ATK-08": {
+        category: "Cyber Attack",
+        scenario: "Your close friend posts on Facebook: 'OMG, I can't believe this video of you!' along with a link.",
+        answer: "Threat: Compromised Account / Malicious Link. Action: Do not click the link and reach out to your friend on another channel to check if their account was hacked."
+      },
+
+      // B. Network Defense Cards (8)
+      "DEF-01": {
+        category: "Network Defense",
+        scenario: "A barangay ComShop has shared computers, and users often forget to log out of their accounts.",
+        answer: "Defense: Always log out after using a shared PC and do not save passwords or active sessions on it."
+      },
+      "DEF-02": {
+        category: "Network Defense",
+        scenario: "You set up a Wi-Fi router for a small home business, and it still uses the default admin password admin1234.",
+        answer: "Defense: Change the default admin password immediately and set a strong Wi-Fi password (WPA2/WPA3)."
+      },
+      "DEF-03": {
+        category: "Network Defense",
+        scenario: "You use the exact same password for your school portal, email, and online banking so it is easier to remember.",
+        answer: "Defense: Use strong, unique passwords for each account (and a password manager if available) so one breach does not expose everything."
+      },
+      "DEF-04": {
+        category: "Network Defense",
+        scenario: "Your group has a shared Google Drive with confidential survey data, and some members have already left or graduated.",
+        answer: "Defense: Review access permissions, remove people who no longer need access, and restrict viewing or downloading."
+      },
+      "DEF-05": {
+        category: "Network Defense",
+        scenario: "A new computer in the barangay hall is about to connect to the internet—what basic protection does it need?",
+        answer: "Defense: Turn on the firewall, install trusted antivirus/security software, and keep updates turned on."
+      },
+      "DEF-06": {
+        category: "Network Defense",
+        scenario: "You store important records on your laptop and worry about what happens if it gets lost or stolen.",
+        answer: "Defense: Enable disk encryption (such as BitLocker or FileVault) so data stays scrambled and unreadable without authorization."
+      },
+      "DEF-07": {
+        category: "Network Defense",
+        scenario: "You need to email a digital copy of your birth certificate for a scholarship application.",
+        answer: "Defense: Password-protect or encrypt the file (such as a protected PDF) and send the password through a separate channel."
+      },
+      "DEF-08": {
+        category: "Network Defense",
+        scenario: "Your PC or browser keeps prompting you with 'Restart to Update'.",
+        answer: "Defense: Install updates promptly because they include security patches that fix known vulnerabilities."
+      },
+
+      // C. Digital Ethics Cards (6)
+      "ETH-01": {
+        category: "Digital Ethics",
+        scenario: "A classmate makes a fake social media account using a teacher's name and photo to post embarrassing memes, calling it 'just a prank'.",
+        answer: "Decision: Unacceptable; impersonating someone and posting harmful memes is harassment that damages a person's reputation."
+      },
+      "ETH-02": {
+        category: "Digital Ethics",
+        scenario: "You find a dropped USB drive in the barangay hall, plug it into your laptop, and see a folder named 'Confidential: Voter Data'.",
+        answer: "Decision: Do not browse or open confidential files; disconnect the drive right away and turn it over to proper authorities."
+      },
+      "ETH-03": {
+        category: "Digital Ethics",
+        scenario: "A friend sends you a screenshot from a private group chat where another student is being bullied, saying 'just so you know'.",
+        answer: "Decision: Do not forward or spread private screenshots; report the bullying properly to a trusted person or moderator."
+      },
+      "ETH-04": {
+        category: "Digital Ethics",
+        scenario: "You need expensive software for a project and find a free 'cracked' or pirated installer online.",
+        answer: "Decision: Unethical and risky; software piracy is illegal, and cracked installers often carry hidden malware."
+      },
+      "ETH-05": {
+        category: "Digital Ethics",
+        scenario: "You see a video that looks and sounds like the mayor announcing a lockdown, but you suspect it is an AI deepfake.",
+        answer: "Decision: Do not share it immediately; verify the news through official pages and reliable media sources first."
+      },
+      "ETH-06": {
+        category: "Digital Ethics",
+        scenario: "Someone in your class Discord server repeatedly posts hateful messages targeting a specific group.",
+        answer: "Decision: Hate speech is not acceptable in a community; report the user or posts to the server admins with evidence."
+      },
+
+      // D. Cyber Law Cards (6)
+      "LAW-01": {
+        category: "Cyber Law",
+        scenario: "A data breach at an online store in the Philippines leaks the names, addresses, and phone numbers of 50,000 people.",
+        answer: "Law: RA 10173 (Data Privacy Act of 2012) — organizations must protect personal data and report breaches properly."
+      },
+      "LAW-02": {
+        category: "Cyber Law",
+        scenario: "A scammer sets up a fake Facebook page pretending to be an airline, sells fake tickets, and collects payment via GCash.",
+        answer: "Law: RA 10175 (Cybercrime Prevention Act of 2012) — covers online fraud / computer-related swindling (estafa)."
+      },
+      "LAW-03": {
+        category: "Cyber Law",
+        scenario: "An ex-partner uploads intimate videos to an adult website without consent to get revenge.",
+        answer: "Law: RA 9995 (Anti-Photo and Video Voyeurism Act of 2009) — prohibits recording or sharing intimate content without consent."
+      },
+      "LAW-04": {
+        category: "Cyber Law",
+        scenario: "A student gains unauthorized access to a school or DepEd system, alters grades, and brags about it online.",
+        answer: "Law: RA 10175 (Cybercrime Prevention Act of 2012) — covers illegal access (hacking) and data interference."
+      },
+      "LAW-05": {
+        category: "Cyber Law",
+        scenario: "A shop owner buys a single software license and installs it on 10 shop computers to save money.",
+        answer: "Law: RA 8293 (Intellectual Property Code of the Philippines) — violates copyright and software licensing rules."
+      },
+      "LAW-06": {
+        category: "Cyber Law",
+        scenario: "A group coordinates online to mass-report someone's account with false claims so it gets suspended.",
+        answer: "Law: RA 10175 (Cybercrime Prevention Act) and related Revised Penal Code rules — coordinated online harassment or threats carry legal consequences."
+      },
+
+      // E. Bonus / Recovery Cards (4)
+      "REC-01": {
+        category: "Bonus / Recovery",
+        scenario: "RECOVERY: Ransomware hits a server, but your team has an offline backup that was not affected.",
+        answer: "Action: Restore from the clean offline backup and fix/patch the vulnerability before reconnecting. (+2 spaces)"
+      },
+      "REC-02": {
+        category: "Bonus / Recovery",
+        scenario: "RECOVERY: Someone clicks a phishing link on a PC, and suspicious outgoing traffic is detected.",
+        answer: "Action: Disconnect the affected PC from Wi-Fi or LAN right away to stop the threat from spreading. (+1 Bonus Point)"
+      },
+      "REC-03": {
+        category: "Bonus / Recovery",
+        scenario: "BONUS: You spot a security flaw in your school portal before it is abused and report it properly to the right team.",
+        answer: "Action: Responsible disclosure is strong IT/security practice. (+2 Bonus Points)"
+      },
+      "REC-04": {
+        category: "Bonus / Recovery",
+        scenario: "BONUS: You spot a fake website mimicking a gov.ph site and report it to the proper cyber response team.",
+        answer: "Action: Helps protect others from falling for a fake site. (Move to the nearest Recovery Zone)"
+      },
+
+      // F. Penalty Cards (4)
+      "PEN-01": {
+        category: "Penalty",
+        scenario: "You download a free 'cheat or mod' from an unknown group chat, and it turns out to be a password stealer.",
+        answer: "Penalty: Skip 1 turn and -1 point. Avoid cheats or mods from untrusted sources."
+      },
+      "PEN-02": {
+        category: "Penalty",
+        scenario: "A 'Tech Support' popup appears, you call the number, and you install a remote-control tool they ask you to run.",
+        answer: "Penalty: Skip 2 turns. Never install remote-access tools based on unsolicited popups or calls."
+      },
+      "PEN-03": {
+        category: "Penalty",
+        scenario: "You are caught copying a large part of a paper without proper citation for your class.",
+        answer: "Penalty: Move back 3 spaces. Always cite sources properly and avoid plagiarism."
+      },
+      "PEN-04": {
+        category: "Penalty",
+        scenario: "An audit fails because there are no activity or access logs available for the system.",
+        answer: "Penalty: -1 point. Logs are essential for tracking what happened in a system."
+      }
+    };
+
+    // Timer Logic
+    let totalSeconds = 30;
+    let remainingSeconds = 30;
+    let intervalId = null;
+
+    const timerDisplay = document.getElementById("timerDisplay");
+    const timerStatus = document.getElementById("timerStatus");
+
+    function renderTimer() {
+      const mins = Math.floor(remainingSeconds / 60);
+      const secs = remainingSeconds % 60;
+      timerDisplay.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+
+      timerDisplay.classList.remove("warning", "danger");
+      if (remainingSeconds <= 5 && remainingSeconds > 0) {
+        timerDisplay.classList.add("danger");
+      } else if (remainingSeconds <= 10 && remainingSeconds > 0) {
+        timerDisplay.classList.add("warning");
+      } else if (remainingSeconds === 0) {
+        timerDisplay.classList.add("danger");
+      }
+    }
+
+    function setTimerDuration(sec) {
+      clearInterval(intervalId);
+      intervalId = null;
+      totalSeconds = sec;
+      remainingSeconds = sec;
+      timerStatus.textContent = "Ready";
+      renderTimer();
+    }
+
+    document.getElementById("startBtn").addEventListener("click", () => {
+      if (intervalId) return;
+      if (remainingSeconds <= 0) remainingSeconds = totalSeconds;
+      timerStatus.textContent = "Running";
+      intervalId = setInterval(() => {
+        if (remainingSeconds > 0) {
+          remainingSeconds--;
+          renderTimer();
+        } else {
+          clearInterval(intervalId);
+          intervalId = null;
+          timerStatus.textContent = "Time's Up";
+        }
+      }, 1000);
+    });
+
+    document.getElementById("pauseBtn").addEventListener("click", () => {
+      if (intervalId) {
+        clearInterval(intervalId);
+        intervalId = null;
+        timerStatus.textContent = "Paused";
+      }
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      setTimerDuration(totalSeconds);
+    });
+
+    document.querySelectorAll("button[data-sec]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setTimerDuration(Number(btn.dataset.sec));
+      });
+    });
+
+    // Forensic Lookup Logic
+    const cardInput = document.getElementById("cardInput");
+    const lookupBtn = document.getElementById("lookupBtn");
+    const resId = document.getElementById("resId");
+    const resCat = document.getElementById("resCat");
+    const resScenario = document.getElementById("resScenario");
+    const resAnswer = document.getElementById("resAnswer");
+    const quickIds = document.getElementById("quickIds");
+
+    function lookupCard(rawId) {
+      const id = (rawId || "").trim().toUpperCase();
+      cardInput.value = id;
+
+      if (!id) {
+        resId.textContent = "NO CARD SELECTED";
+        resCat.textContent = "STANDBY";
+        resScenario.textContent = "Type a Card ID above and press Enter or click Lookup to view the scenario and answer key.";
+        resAnswer.textContent = "";
+        return;
+      }
+
+      const item = ANSWER_KEY[id];
+      if (!item) {
+        resId.textContent = id;
+        resCat.textContent = "NOT FOUND";
+        resScenario.textContent = "Card ID not recognized. Check IDs like ATK-01, DEF-01, ETH-01, LAW-01, REC-01, or PEN-01.";
+        resAnswer.textContent = "";
+        return;
+      }
+
+      resId.textContent = id;
+      resCat.textContent = item.category;
+      resScenario.textContent = `“${item.scenario}”`;
+      resAnswer.textContent = item.answer;
+    }
+
+    lookupBtn.addEventListener("click", () => lookupCard(cardInput.value));
+    cardInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        lookupCard(cardInput.value);
+      }
+    });
+
+    // Sample quick buttons across all 6 decks
+    ["ATK-01", "DEF-02", "ETH-01", "LAW-01", "REC-01", "PEN-01"].forEach((sampleId) => {
+      const b = document.createElement("button");
+      b.textContent = sampleId;
+      b.addEventListener("click", () => lookupCard(sampleId));
+      quickIds.appendChild(b);
+    });
+
+    // Scoreboard Logic
+    let players = [
+      { name: "Team 1D-Alpha", dp: 0, mi: 0 },
+      { name: "Team 1D-Beta", dp: 0, mi: 0 }
+    ];
+
+    const playerList = document.getElementById("playerList");
+
+    function renderPlayers() {
+      playerList.innerHTML = "";
+      players.forEach((p, idx) => {
+        const row = document.createElement("div");
+        row.className = "player-item";
+
+        const info = document.createElement("div");
+        info.innerHTML = `
+          <div class="player-name">${escapeHtml(p.name)}</div>
+          <div class="stats">
+            <span>Defense Points (DP): <strong>${p.dp}</strong></span>
+            <span>Malware Tokens (MI): <strong>${p.mi}</strong></span>
+          </div>
+        `;
+
+        const actions = document.createElement("div");
+        actions.className = "player-actions";
+
+        const plusBtn = document.createElement("button");
+        plusBtn.textContent = "+1 DP";
+        plusBtn.addEventListener("click", () => {
+          p.dp += 1;
+          renderPlayers();
+        });
+
+        const minusBtn = document.createElement("button");
+        minusBtn.textContent = "-1 DP";
+        minusBtn.addEventListener("click", () => {
+          p.dp -= 1;
+          renderPlayers();
+        });
+
+        const miPlusBtn = document.createElement("button");
+        miPlusBtn.textContent = "M+";
+        miPlusBtn.addEventListener("click", () => {
+          p.mi += 1;
+          renderPlayers();
+        });
+
+        const miMinusBtn = document.createElement("button");
+        miMinusBtn.textContent = "M-";
+        miMinusBtn.addEventListener("click", () => {
+          p.mi = Math.max(0, p.mi - 1);
+          renderPlayers();
+        });
+
+        const removeBtn = document.createElement("button");
+        removeBtn.className = "danger";
+        removeBtn.textContent = "Remove";
+        removeBtn.addEventListener("click", () => {
+          players.splice(idx, 1);
+          renderPlayers();
+        });
+
+        actions.append(plusBtn, minusBtn, miPlusBtn, miMinusBtn, removeBtn);
+        row.append(info, actions);
+        playerList.appendChild(row);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    document.getElementById("addPlayerBtn").addEventListener("click", () => {
+      const name = prompt("Enter player or team name:");
+      if (name && name.trim()) {
+        players.push({ name: name.trim(), dp: 0, mi: 0 });
+        renderPlayers();
+      }
+    });
+
+    document.getElementById("resetScoresBtn").addEventListener("click", () => {
+      players = players.map((p) => ({ ...p, dp: 0, mi: 0 }));
+      renderPlayers();
+    });
+
+    renderTimer();
+    renderPlayers();
+  </script>
+</body>
+</html>
